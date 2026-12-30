@@ -17,17 +17,26 @@ def text(s,x,y,w,h,lines,size=24,color=GREY,bold=False):
         para.text=l; para.space_after=Pt(10)
         for r in para.runs: r.font.size=Pt(size); r.font.color.rgb=color; r.font.bold=b; r.font.name="Calibri"
     return tb
+def logo(s,x,y,d=Inches(0.8),dark=False):
+    c=s.shapes.add_shape(MSO_SHAPE.OVAL,x,y,d,d); c.fill.solid(); c.fill.fore_color.rgb=TEAL; c.line.fill.background()
+    tf=c.text_frame; tf.text="DP"; r=tf.paragraphs[0].runs[0]; r.font.size=Pt(int(d/Inches(1)*24)); r.font.bold=True; r.font.color.rgb=RGBColor(255,255,255)
 def slide(num,title,lines,notes,size=24):
     s=p.slides.add_slide(blank)
     box(s,0,0,p.slide_width,Inches(1.3),NAVY)
+    box(s,0,Inches(1.3),Inches(0.25),Inches(6.2),TEAL)
+    box(s,Inches(10.8),Inches(1.6),Inches(2.2),Inches(5.0),LIGHT)
+    big=s.shapes.add_textbox(Inches(10.8),Inches(2.8),Inches(2.2),Inches(2)); t=big.text_frame; t.text=f"{num:02d}"
+    t.paragraphs[0].runs[0].font.size=Pt(96); t.paragraphs[0].runs[0].font.bold=True; t.paragraphs[0].runs[0].font.color.rgb=RGBColor(0xC9,0xD6,0xE3)
+    logo(s,Inches(12.2),Inches(0.25))
     text(s,Inches(0.6),Inches(0.3),Inches(12),Inches(0.9),[title],34,RGBColor(255,255,255),True)
-    text(s,Inches(0.8),Inches(1.7),Inches(11.8),Inches(5),lines,size)
+    text(s,Inches(0.8),Inches(1.7),Inches(9.8),Inches(5),lines,size)
     text(s,Inches(0.6),Inches(6.9),Inches(12),Inches(0.4),[f"Dream Planners · Career preview 2027 · {num}/8"],12,TEAL)
     s.notes_slide.notes_text_frame.text=notes
 # 1 title
-s=p.slides.add_slide(blank); box(s,0,0,p.slide_width,p.slide_height,NAVY); box(s,Inches(0.6),Inches(4.3),Inches(2),Inches(0.08),TEAL)
-text(s,Inches(0.6),Inches(2.2),Inches(12),Inches(2),["Is a career in financial planning right for you?"],44,RGBColor(255,255,255),True)
-text(s,Inches(0.6),Inches(4.6),Inches(12),Inches(1.5),["An honest conversation · Dream Planners","What the job is, what it costs to start, and what the first year is really like"],22,RGBColor(0xDD,0xE6,0xF0))
+s=p.slides.add_slide(blank); box(s,0,0,p.slide_width,p.slide_height,NAVY); box(s,Inches(9.5),0,Inches(3.833),p.slide_height,TEAL); box(s,Inches(0.6),Inches(4.3),Inches(2),Inches(0.08),TEAL)
+logo(s,Inches(0.6),Inches(0.8),Inches(1.4))
+text(s,Inches(0.6),Inches(2.2),Inches(8.6),Inches(2),["Is a career in financial planning right for you?"],40,RGBColor(255,255,255),True)
+text(s,Inches(0.6),Inches(4.6),Inches(8.6),Inches(1.5),["An honest conversation · Dream Planners","What the job is, what it costs to start, and what the first year is really like"],22,RGBColor(0xDD,0xE6,0xF0))
 s.notes_slide.notes_text_frame.text=("I'm not going to tell you how much you'll earn, because it varies hugely and I can't predict it for you. "
  "What I can do is tell you what the job is, what it costs to start, and what the first year is really like. "
  "If by the end you think it's not for you, that's a good outcome too.")
