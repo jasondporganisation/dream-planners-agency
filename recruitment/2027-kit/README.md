@@ -12,6 +12,7 @@
 | `README.md` | This index, the compliance rules every file follows, and the pre-use checklist |
 | `01-job-ads.md` | 5 job ads: LinkedIn, MyCareersFuture, campus board, career-switcher, part-time-to-full-time |
 | `02-campus-talk-20min.md` | 20-minute career-fair / campus talk outline with speaker notes |
+| `Dream-Planners-Career-Preview-2027.pptx` | 8-slide deck built from the campus talk, adapted for one-to-one recruitment interviews (speaker notes on each slide). Regenerate with `python3 build-deck.py <output.pptx>` |
 | `03-interview-guide.md` | 12 structured questions, 1–5 scoring rubric, red and green flags |
 | `04-candidate-scorecard.md` | Candidate scorecard template (one per interview) |
 | `05-onboarding-90-days.md` | 90-day onboarding plan, week by week, linked to CMFAS modules and the training pack |
